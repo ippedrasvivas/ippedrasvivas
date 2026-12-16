@@ -535,6 +535,10 @@ a .fa:hover { color: var(--color-terracotta); }
     display: flex;
     align-items: center;
     justify-content: center;
+    width: 100%;
+    margin: 0;
+    -webkit-appearance: none;
+    appearance: none;
     font: inherit;
     font-size: 0.95rem;
     border: 0;
