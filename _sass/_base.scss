@@ -604,6 +604,15 @@ a .fa:hover { color: var(--color-terracotta); }
 }
 
 // ── Aniversariantes ────────────────────────────────────────────────────────
+// keeps the footer at the bottom of the window in months with few names
+.aniv-body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+
+    main { flex: 1 0 auto; }
+}
+
 .aniv-hero {
     position: relative;
     overflow: hidden;
@@ -622,6 +631,15 @@ a .fa:hover { color: var(--color-terracotta); }
         background: url('../img/ippv-logo-2026.png') center / contain no-repeat;
         opacity: 0.16;
         pointer-events: none;
+
+        // on wide screens keep the seal beside the title instead of in the far corner
+        @media (min-width: 992px) {
+            top: -35%;
+            right: auto;
+            left: calc(50% + 150px);
+            width: 620px;
+            height: 190%;
+        }
     }
 
     > * { position: relative; }
