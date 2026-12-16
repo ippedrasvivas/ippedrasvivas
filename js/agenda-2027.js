@@ -15,7 +15,7 @@
     9: {1: "P", 2: "O", 3: "E", 5: "C", 8: "PL", 9: "O", 10: "E", 12: "C", 15: "P", 16: "O", 17: "E", 18: "M", 19: "C", 22: "PL", 23: "O", 24: "E", 25: "H", 26: "C"},
     10: {3: "C", 6: "PL", 7: "O", 8: "E", 10: "C", 13: "S", 14: "O", 15: "E", 17: "C", 20: "LS", 21: "O", 22: "E", 23: "M", 24: "C", 27: "S", 28: "O", 29: "E", 30: "H", 31: "C"},
     11: {3: "LS", 4: "O", 5: "E", 7: "C", 10: "P", 11: "O", 12: "E", 14: "C", 17: "PL", 18: "O", 19: "E", 21: "C", 24: "P", 25: "O", 26: "E", 27: "J", 28: "C"},
-    12: {1: "PL", 2: "O", 3: "E", 5: "C", 8: "P", 9: "O", 10: "E", 12: "C", 15: "PL", 16: "O", 17: "E", 19: "C", 22: "P", 23: "O", 26: "C", 29: "PL", 30: "O"}
+    12: {1: "PL", 2: "O", 3: "E", 5: "C", 8: "P", 9: "O", 10: "E", 12: "C", 19: "C", 26: "C"}
   };
 
   var LABELS = {
@@ -27,28 +27,28 @@
     M: "Encontro de mulheres 15h",
     H: "Encontro de homens 15h",
     J: "Encontro de homens e mulheres",
-    F: "Em Família com encontro de homens e mulheres, 15h",
-    S: "Encontros da Esperança 20h (no lugar do PG)",
+    F: "Em Família com encontro de homens e mulheres",
+    S: "Encontros da Esperança 20h",
     A: "Aniversário IPPV"
   };
 
   // [tipo, texto, destaque]
   var MONTH_NOTES = {
     1: [["assem", "Assembleia: domingo 31", 1], ["pausa", "Só cultos no mês", 0]],
-    2: [["spec", "Início da Escola da Vida: domingo 14", 1], ["pausa", "Pausa: 3 a 6", 0], ["enc", "Encontro de homens e mulheres: 27, às 16h", 0]],
+    2: [["spec", "Início da Escola da Vida: domingo 14", 1], ["enc", "Encontro de homens e mulheres: 27, às 16h", 0]],
     3: [["enc", "Encontros: mulheres 13 · homens 20", 0]],
     4: [["pausa", "Pausa: 19 a 24", 0], ["enc", "Encontros: mulheres 10 · homens 17", 0]],
-    5: [["fam", "Em Família + encontro de homens e mulheres: 22, 15h", 1], ["esp", "Encontros da Esperança: 5, 12, 19 e 26 (no lugar do PG)", 0], ["spec", "Aniversário IPPV: 20", 0]],
+    5: [["fam", "Em Família + encontro de homens e mulheres: 22", 1], ["esp", "Encontros da Esperança: 5, 12, 19 e 26", 0], ["spec", "Aniversário IPPV: 20", 0]],
     6: [["enc", "Encontro de homens e mulheres: 19", 0]],
     7: [["pausa", "Pausa: só cultos no mês", 0]],
     8: [["enc", "Encontros: mulheres 21 · homens 28", 0]],
     9: [["pausa", "Pausa: 27/9 a 2/10", 0], ["enc", "Encontros: mulheres 18 · homens 25", 0]],
-    10: [["pausa", "Pausa: 1 e 2", 0], ["esp", "Encontros da Esperança: 13, 20 e 27 (no lugar do PG)", 0], ["enc", "Encontros: mulheres 23 · homens 30", 0]],
-    11: [["esp", "Encontros da Esperança: 3, encerramento (no lugar do PG)", 0], ["enc", "Encontro de homens e mulheres: 27", 0]],
-    12: [["info", "Sem encontros de homens e mulheres", 0]]
+    10: [["pausa", "Pausa: 1 e 2", 0], ["esp", "Encontros da Esperança: 13, 20 e 27", 0], ["enc", "Encontros: mulheres 23 · homens 30", 0]],
+    11: [["esp", "Encontros da Esperança: 3, encerramento", 0], ["enc", "Encontro de homens e mulheres: 27", 0]],
+    12: [["sem", "Última semana de PG, oração e EPA: 8 a 10", 0], ["info", "Sem encontros de homens e mulheres", 0]]
   };
 
-  var PAUSES = new Set(["2-3", "2-4", "2-5", "2-6", "4-19", "4-20", "4-21", "4-22", "4-23", "4-24", "9-27", "9-28", "9-29", "9-30", "10-1", "10-2"]);
+  var PAUSES = new Set(["4-19", "4-20", "4-21", "4-22", "4-23", "4-24", "9-27", "9-28", "9-29", "9-30", "10-1", "10-2"]);
   var ESCOLA_DA_VIDA = "2-14";
   var ASSEMBLEIA = "1-31";
   var MORNING_ONLY = "Culto (só pela manhã)";

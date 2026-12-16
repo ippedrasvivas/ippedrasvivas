@@ -412,31 +412,6 @@ a .fa:hover { color: var(--color-terracotta); }
     box-shadow: 0 2px 8px rgba(43,35,24,0.06);
 }
 
-.agenda-stats {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 20px;
-}
-
-.agenda-stat {
-    flex: 1 1 100px;
-    padding: 14px 18px;
-    font-size: 0.8rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--color-text-muted);
-
-    b {
-        @include serif-font;
-        display: block;
-        font-size: 1.6rem;
-        line-height: 1.2;
-        letter-spacing: 0.02em;
-        color: var(--color-olive);
-    }
-}
-
 .agenda-next {
     padding: 20px 22px 14px;
 
@@ -471,7 +446,9 @@ a .fa:hover { color: var(--color-terracotta); }
 }
 
 .agenda-nav {
-    display: flex;
+    // month shortcuts only help where the months stack into one long column
+    display: none;
+    @media (max-width: 767px) { display: flex; }
     gap: 6px;
     overflow-x: auto;
     padding: 22px 0 4px;
@@ -499,7 +476,8 @@ a .fa:hover { color: var(--color-terracotta); }
     gap: 8px 16px;
     font-size: 0.875rem;
     color: var(--color-text-muted);
-    padding: 12px 0 4px;
+    padding: 20px 0 4px;
+    @media (max-width: 767px) { padding-top: 12px; }
 
     span { display: inline-flex; align-items: center; gap: 6px; }
 }
