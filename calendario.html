@@ -1,11 +1,26 @@
 ---
 layout: page
-title: Calendário de atividades
+title: Agenda 2027
+subtitle: Cultos, encontros e atividades mês a mês.
+description: Agenda 2027 da Igreja Presbiteriana Pedras Vivas, com cultos, reuniões semanais, encontros, pausas e datas especiais mês a mês.
 wide: true
 
 ---
 
-<div class="calendar-wrap">
-    <iframe src="https://embed.styledcalendar.com/#bl4VwbUmmL4axNLz6c20" title="Styled Calendar" class="styled-calendar-container calendar-embed" data-cy="calendar-embed-iframe"></iframe>
+<div class="agenda">
+<div class="agenda-stats">
+<div class="agenda-card agenda-stat"><b>31/1</b>Assembleia</div>
+<div class="agenda-card agenda-stat"><b>14/2</b>Início da Escola da Vida</div>
+<div class="agenda-card agenda-stat"><b>22/5</b>Em Família</div>
 </div>
-<script async type="module" src="https://embed.styledcalendar.com/assets/parent-window.js"></script>
+<div class="agenda-card agenda-next">
+<h2>Próximos 30 dias</h2>
+<p class="agenda-today-label" id="agenda-hoje"></p>
+<ol class="agenda-next-list" id="agenda-proximos"></ol>
+</div>
+<nav class="agenda-nav" id="agenda-nav" aria-label="Meses"></nav>
+<div class="agenda-legend" id="agenda-legenda"></div>
+<div class="agenda-grid" id="agenda-grid"></div>
+<noscript><p>Ative o JavaScript para ver a agenda.</p></noscript>
+</div>
+<script src="/js/agenda-2027.js"></script>
