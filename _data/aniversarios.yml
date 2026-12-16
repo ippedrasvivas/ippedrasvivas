@@ -7,7 +7,6 @@
 - { nome: "Priscila Campos", dia: 15, mes: 2 }
 - { nome: "Laysa Alves", dia: 16, mes: 2 }
 - { nome: "Rafhael Silva", dia: 17, mes: 2 }
-- { nome: "Lucas Elihimas", dia: 18, mes: 2 }
 - { nome: "Maria Alice Cabral", dia: 1, mes: 3 }
 - { nome: "Severina Silva", dia: 3, mes: 3 }
 - { nome: "Raquel Neves", dia: 8, mes: 3 }
@@ -16,7 +15,6 @@
 - { nome: "Samuel Pereira", dia: 13, mes: 3 }
 - { nome: "Marina", dia: 18, mes: 3 }
 - { nome: "Benjamim Santos", dia: 23, mes: 3 }
-- { nome: "Maria Clara Elihimas", dia: 29, mes: 3 }
 - { nome: "Eduarda Revorêdo", dia: 2, mes: 4 }
 - { nome: "Dener Melo", dia: 4, mes: 4 }
 - { nome: "Davi Freitas", dia: 5, mes: 4 }
@@ -24,7 +22,6 @@
 - { nome: "Tomás Ferreira", dia: 8, mes: 4 }
 - { nome: "Josias Neves", dia: 10, mes: 4 }
 - { nome: "Bruno Silva", dia: 12, mes: 4 }
-- { nome: "Hugo Elihimas", dia: 14, mes: 4 }
 - { nome: "Claudio Ferreira", dia: 15, mes: 4 }
 - { nome: "Amanda Andrade", dia: 27, mes: 4 }
 - { nome: "José Alves", dia: 1, mes: 5 }
@@ -50,7 +47,6 @@
 - { nome: "Heitor Silva", dia: 24, mes: 6 }
 - { nome: "Maria Paula", dia: 29, mes: 6 }
 - { nome: "Clariza Anselmo", dia: 1, mes: 7 }
-- { nome: "Pedro Elihimas", dia: 10, mes: 7 }
 - { nome: "Mariana Oliveira", dia: 13, mes: 7 }
 - { nome: "Elton Ferreira", dia: 14, mes: 7 }
 - { nome: "André Araújo", dia: 15, mes: 7 }
@@ -70,7 +66,6 @@
 - { nome: "Edionegleide Silva", dia: 3, mes: 9 }
 - { nome: "Davi Ribeiro", dia: 6, mes: 9 }
 - { nome: "Maria Clara Vasconcelos", dia: 9, mes: 9 }
-- { nome: "Aurea Elihimas", dia: 11, mes: 9 }
 - { nome: "Pedro Silva", dia: 16, mes: 9 }
 - { nome: "Suelen Alves", dia: 19, mes: 9 }
 - { nome: "Matias Andrade", dia: 23, mes: 9 }
@@ -102,6 +97,5 @@
 - { nome: "Andressa Barros", dia: 9, mes: 12 }
 - { nome: "Josiane Andrade", dia: 12, mes: 12 }
 - { nome: "Rute Silva", dia: 15, mes: 12 }
-- { nome: "Rafael Elihimas", dia: 21, mes: 12 }
 - { nome: "Vívian Melo", dia: 22, mes: 12 }
 - { nome: "Lucas Costa", dia: 26, mes: 12 }
