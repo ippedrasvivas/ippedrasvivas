@@ -6,6 +6,7 @@
   var now = new Date();
   var currentMonth = now.getMonth() + 1;
   var buttons = picker.querySelectorAll(".aniv-pick");
+  var monthLabel = document.getElementById("aniv-mes-atual");
 
   function show(month) {
     months.forEach(function (section) {
@@ -13,6 +14,7 @@
     });
     buttons.forEach(function (button) {
       var active = +button.dataset.mes === month;
+      if (active) monthLabel.textContent = button.dataset.nome;
       button.classList.toggle("is-active", active);
       button.setAttribute("aria-pressed", active ? "true" : "false");
     });
@@ -91,7 +93,13 @@
         inMonth.forEach(function (person) {
           var item = document.createElement("li");
           item.dataset.dia = person.day;
-          item.textContent = String(person.day).padStart(2, "0") + " - " + person.name;
+          var dayLabel = document.createElement("span");
+          dayLabel.className = "aniv-dia";
+          dayLabel.textContent = String(person.day).padStart(2, "0");
+          var nameLabel = document.createElement("span");
+          nameLabel.textContent = person.name;
+          item.appendChild(dayLabel);
+          item.appendChild(nameLabel);
           fresh.appendChild(item);
         });
       } else {
@@ -105,7 +113,7 @@
     markToday();
   }
 
-  months[0].parentNode.classList.add("is-single");
+  document.getElementById("aniv-conteudo").classList.add("is-single");
   picker.hidden = false;
   show(currentMonth);
 
