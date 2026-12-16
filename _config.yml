@@ -26,3 +26,7 @@ markdown: kramdown
 kramdown:
   input: GFM
   hard_wrap: false
+
+# Planilha dos aniversariantes em CSV (primeira coluna: nome; segunda: data dia/mês/ano).
+# Vazio = a página usa a lista de _data/aniversarios.yml.
+aniversarios_csv_url: "https://docs.google.com/spreadsheets/d/1aniKrBSDzM2yTLlmlnFCFynJzdhngoF1tI_2MzjN4uY/export?format=csv&gid=1622247157"

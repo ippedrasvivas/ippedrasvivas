@@ -602,3 +602,153 @@ a .fa:hover { color: var(--color-terracotta); }
 @media (prefers-reduced-motion: reduce) {
     .agenda-nav a { transition: none; }
 }
+
+// ── Aniversariantes ────────────────────────────────────────────────────────
+.aniv-hero {
+    position: relative;
+    overflow: hidden;
+    background: #D6C4B2;
+    padding: 120px 20px 44px;
+    text-align: center;
+
+    // the seal, oversized and cropped off the right edge like the printed card
+    &::before {
+        content: "";
+        position: absolute;
+        top: -10%;
+        right: -140px;
+        width: 560px;
+        height: 130%;
+        background: url('../img/ippv-logo-2026.png') center / contain no-repeat;
+        opacity: 0.16;
+        pointer-events: none;
+    }
+
+    > * { position: relative; }
+}
+
+.aniv-titulo {
+    @include serif-font;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(3rem, 14vw, 5.5rem);
+    line-height: 1;
+    letter-spacing: 0;
+    color: #7A6F4C;
+    margin: 0;
+
+    span {
+        @include sans-serif-font;
+        display: block;
+        font-style: normal;
+        font-size: clamp(1.1rem, 4.6vw, 1.6rem);
+        line-height: 1.3;
+        color: #8A7D5C;
+    }
+}
+
+.aniv-picker {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 6px;
+    max-width: 520px;
+    margin: 32px auto 0;
+
+    &[hidden] { display: none; }
+
+    @media (min-width: 992px) {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        max-width: 860px;
+    }
+}
+
+.aniv-pick {
+    width: 100%;
+    margin: 0;
+    -webkit-appearance: none;
+    appearance: none;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    padding: 7px 0;
+    border: 1.5px solid rgba(122,111,76,0.35);
+    border-radius: 999px;
+    background: rgba(250,248,245,0.55);
+    cursor: pointer;
+
+    &:hover, &:focus-visible { color: #7A4527; border-color: var(--color-terracotta); }
+
+    &.is-active {
+        background: var(--color-olive);
+        border-color: var(--color-olive);
+        color: #fff;
+    }
+}
+
+.aniv-conteudo {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 44px 20px 72px;
+    min-height: 40vh;
+}
+
+.aniv-mes { padding: 0; }
+.aniv-mes[hidden] { display: none; }
+
+// without JavaScript every month is listed, each under its own heading
+.aniv-mes + .aniv-mes { margin-top: 48px; }
+.aniv-mes h2 {
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.8rem;
+    text-transform: lowercase;
+    margin: 0 0 12px;
+}
+.aniv-conteudo.is-single .aniv-mes { margin-top: 0; }
+.aniv-conteudo.is-single .aniv-mes h2 { display: none; }
+
+.aniv-lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    @media (min-width: 768px) {
+        column-count: 2;
+        column-gap: 56px;
+    }
+
+    li {
+        @include serif-font;
+        font-style: italic;
+        font-size: clamp(1.2rem, 5vw, 1.5rem);
+        line-height: 1.3;
+        color: #2F2A26;
+        display: flex;
+        align-items: baseline;
+        gap: 18px;
+        padding: 12px 4px;
+        border-bottom: 1px solid var(--color-cream);
+        break-inside: avoid;
+    }
+
+    .aniv-dia {
+        flex: none;
+        width: 2ch;
+        color: var(--color-olive);
+        font-variant-numeric: tabular-nums;
+    }
+
+    li.is-hoje { color: #8F5433; font-weight: 700; }
+    li.is-hoje .aniv-dia { color: #8F5433; }
+}
+
+.aniv-vazio {
+    @include serif-font;
+    font-style: italic;
+    text-align: center;
+    color: var(--color-text-muted);
+    margin: 0;
+}
