@@ -5,6 +5,8 @@
   if (!actions || !button || !document.createElement("canvas").getContext) return;
 
   var WIDTH = 1080, HEIGHT = 1350;
+  // drawn at twice the layout size so text and the seal stay sharp when zoomed
+  var SCALE = 2;
   var SERIF = "'Libre Baskerville', 'Times New Roman', serif";
   var SANS = "'Source Sans 3', 'Helvetica Neue', Arial, sans-serif";
   var LOGO_SRC = "/img/ippv-logo-2026.png";
@@ -26,6 +28,23 @@
       document.fonts.load("700 30px 'Libre Baskerville'"),
       document.fonts.load("400 46px 'Source Sans 3'")
     ]);
+  }
+
+  // Halving in steps avoids the jagged edges a single large reduction leaves on the seal's fine lines.
+  function reduced(image, targetHeight) {
+    var source = image, width = image.width, height = image.height;
+    while (height / 2 >= targetHeight) {
+      width = Math.round(width / 2);
+      height = Math.round(height / 2);
+      var step = document.createElement("canvas");
+      step.width = width;
+      step.height = height;
+      var stepContext = step.getContext("2d");
+      stepContext.imageSmoothingQuality = "high";
+      stepContext.drawImage(source, 0, 0, width, height);
+      source = step;
+    }
+    return source;
   }
 
   function selectedMonth() {
@@ -83,7 +102,7 @@
     context.font = "700 " + fontSize + "px " + SERIF;
     var textWidth = context.measureText(spaced(context, "PRESBITERIANA", 4)).width;
     var left = (WIDTH - (logoWidth + gap + textWidth)) / 2;
-    context.drawImage(logo, left, top, logoWidth, logoHeight);
+    context.drawImage(reduced(logo, logoHeight * SCALE), left, top, logoWidth, logoHeight);
     lines.forEach(function (line, index) {
       context.font = (index === 2 ? "700 " : "400 ") + fontSize + "px " + SERIF;
       context.fillText(spaced(context, line, 4), left + logoWidth + gap, top + 46 + index * 40);
@@ -93,9 +112,11 @@
 
   function draw(month, logo) {
     var canvas = document.createElement("canvas");
-    canvas.width = WIDTH;
-    canvas.height = HEIGHT;
+    canvas.width = WIDTH * SCALE;
+    canvas.height = HEIGHT * SCALE;
     var context = canvas.getContext("2d");
+    context.scale(SCALE, SCALE);
+    context.imageSmoothingQuality = "high";
 
     context.fillStyle = "#D6C4B2";
     context.fillRect(0, 0, WIDTH, HEIGHT);
