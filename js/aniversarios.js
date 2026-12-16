@@ -49,13 +49,30 @@
     return rows;
   }
 
+  var PARTICLES = ["de", "da", "do", "dos", "das", "e"];
+  var COMPOUND_FIRST_NAMES = ["Maria", "Ana"];
+
+  // Full names become first name plus last surname; one- and two-word names are kept as typed.
+  function displayName(fullName) {
+    var words = fullName.split(/\s+/).filter(Boolean);
+    if (words.length <= 2) return words.join(" ");
+    var first = words[0];
+    if (COMPOUND_FIRST_NAMES.indexOf(first) >= 0 && PARTICLES.indexOf(words[1].toLowerCase()) < 0) {
+      first += " " + words[1];
+    }
+    var last = words[words.length - 1];
+    return first + " " + last.charAt(0).toUpperCase() + last.slice(1);
+  }
+
   // Expects a header row, then name in the first column and day/month in the second.
   function peopleFromCsv(text) {
     return parseCsv(text).slice(1).map(function (row) {
-      var name = (row[0] || "").trim();
+      var name = displayName(row[0] || "");
       var date = /^\s*(\d{1,2})\/(\d{1,2})/.exec(row[1] || "");
       if (!name || !date) return null;
       var day = +date[1], month = +date[2];
+      // a few rows were typed month/day; only that order makes sense when the second number is over 12
+      if (month > 12 && day <= 12) { var swap = day; day = month; month = swap; }
       if (day < 1 || day > 31 || month < 1 || month > 12) return null;
       return {name: name, day: day, month: month};
     }).filter(Boolean);
