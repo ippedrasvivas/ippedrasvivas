@@ -1,0 +1,53 @@
+---
+title: Aniversariantes
+description: Aniversariantes de cada mês na Igreja Presbiteriana Pedras Vivas.
+---
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+{% include head.html %}
+
+<body id="page-top">
+    {% include nav.html %}
+
+    {% assign meses = "janeiro,fevereiro,março,abril,maio,junho,julho,agosto,setembro,outubro,novembro,dezembro" | split: "," %}
+    <main class="aniv-page">
+        <div class="aniv-inner">
+            <nav class="aniv-picker" id="aniv-picker" aria-label="Escolher o mês" hidden>
+                {% for mes in meses %}
+                <button type="button" class="aniv-pick" data-mes="{{ forloop.index }}" aria-pressed="false">{{ mes | slice: 0, 3 }}</button>
+                {% endfor %}
+            </nav>
+
+            <div class="aniv-poster">
+                {% for mes in meses %}
+                {% assign numero = forloop.index %}
+                {% assign pessoas = site.data.aniversarios | where: "mes", numero | sort: "dia" %}
+                <section class="aniv-mes" data-mes="{{ numero }}">
+                    <h1 class="aniv-titulo"><span>Aniversariantes de</span> {{ mes }}</h1>
+                    {% if pessoas.size > 0 %}
+                    <ul class="aniv-lista">
+                        {% for pessoa in pessoas %}
+                        <li data-dia="{{ pessoa.dia }}">{{ pessoa.dia | prepend: "0" | slice: -2, 2 }} - {{ pessoa.nome }}</li>
+                        {% endfor %}
+                    </ul>
+                    {% else %}
+                    <p class="aniv-vazio">Nenhum aniversariante neste mês.</p>
+                    {% endif %}
+                </section>
+                {% endfor %}
+
+                <div class="aniv-assinatura">
+                    <img src="img/ippv-logo-2026.png" alt="">
+                    <span>Igreja<br>Presbiteriana<br><strong>Pedras Vivas</strong></span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    {% include footer.html %}
+    {% include scripts.html %}
+    <script src="/js/aniversarios.js?v={{ site.time | date: '%s' }}"></script>
+</body>
+
+</html>
